@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Registration{% endblock %}
+{% block content %}
+<div class="col-12 text-center">
+    <h1>Registration Form</h1>
+    <form method="POST">
+        {% csrf_token %}
+    {{form.as_p}}
+    <button value="send">Submit</button>
+    <br><br>
+    </form>
+</div>
+    {% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-success">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

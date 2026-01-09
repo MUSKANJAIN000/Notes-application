@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ subject.name }} Notes{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+  {% if subject.img %}
+    <img src="{{ subject.img.url }}"
+         alt="{{ subject.name }}"
+         class="img-fluid rounded shadow"
+         style="max-height:220px;">
+  {% endif %}
+
+  <h2 class="mt-3">{{ subject.name }} Notes</h2>
+</div>
+
+{% if notes %}
+  {% for note in notes %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5>{{ note.title }}</h5>
+        <p>{{ note.description }}</p>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="text-danger text-center">
+    No notes available for this subject.
+  </p>
+{% endif %}
+
+{% endblock %}

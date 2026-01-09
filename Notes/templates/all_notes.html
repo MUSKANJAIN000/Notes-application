@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}All Notes{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="text-center mb-4">All Notes</h1>
+
+    <!-- Category Filter -->
+    <div class="mb-3">
+        <a href="{% url 'all_notes' %}" class="btn btn-outline-primary {% if not selected_category %}active{% endif %}">All</a>
+        {% for cat, _ in Notes.CATEGORY_CHOICES %}
+            <a href="#" class="btn btn-outline-primary {% if selected_category == cat %}active{% endif %}">{{ cat }}</a>
+        {% endfor %}
+    </div>
+
+    <!-- List of Notes -->
+    <div class="card p-3">
+        {% if notes %}
+            <ul class="list-group">
+                {% for note in notes %}
+                    <li class="list-group-item">
+                        <strong>{{ note.title }}</strong> 
+                        <span class="badge bg-secondary">{{ note.category }}</span>
+                        <p>{{ note.description|truncatewords:20 }}</p>
+                        <small>Created at: {{ note.created_at|date:"d M Y H:i" }}</small>
+                        <br><br>
+                        <button  type="button" class="btn btn-warning"><a href="{% url 'edit_note' note.id %}">Edit</a></button>
+                        <button type="button" class="btn btn-danger"><a href="{% url 'delete_note' note.id %}">Delete</a></button>
+
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="text-center">No notes available.</p>
+        {% endif %}
+                <button type="button" class="btn btn-outline-primary"><a href="{% url 'add_notes' %}">Add New Notes</a></button>
+    </div>
+</div>
+{% endblock %}
